@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension with lifetime metrics"
+    columns:
+      - name: customer_unique_id
+        description: "Unique customer identifier across all orders"
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: "Product dimension with sales performance metrics"
+    columns:
+      - name: product_id
+        description: "Unique product identifier"
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: "Delivered orders fact table with delivery performance metrics"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: delivered_on_time
+        description: "Whether the order arrived by the estimated date"
+        tests:
+          - not_null
